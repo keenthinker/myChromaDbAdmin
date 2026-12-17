@@ -33,6 +33,7 @@
     "express-session": "^1.19.0",
     "helmet": "^8.1.0",
     "lowdb": "^7.0.1",
+    "node-polyglot": "^2.6.0",
     "nodemon": "^3.1.11",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",

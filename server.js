@@ -8,6 +8,7 @@ import { User } from './usermanagement/usermanagement.js';
 import passport from 'passport';
 import { Strategy as LocalStrategy } from 'passport-local';
 import { checkAuthenticated, checkAuthenticatedJson, checkNotAuthenticated } from './auth.js';
+import { i18nMiddleware, languageHandler } from './i18n.js';
 import dotenv from 'dotenv';
 import path from 'node:path';
 import { fileURLToPath } from 'url';
@@ -55,6 +56,9 @@ app.use(session({
     }
 }));
 
+// --- i18n (needs the session, so it runs after session setup) ---
+app.use(i18nMiddleware);
+
 // --- custom flash middleware ---
 app.use((req, res, next) => {
     const flashMessages = req.session.flash || [];
@@ -91,13 +95,13 @@ passport.use(new LocalStrategy(
 
             if (!user || !user.id) {
                 // No user found (false = authentication failed)
-                return done(null, false, { message: 'Login failed' });
+                return done(null, false, { message: 'auth.loginFailed' });
             }
 
             const isMatch = await User.verifyPassword(user, password);
 
             if (!isMatch) {
-                return done(null, false, { message: 'Login failed' });
+                return done(null, false, { message: 'auth.loginFailed' });
             }
 
             return done(null, user);
@@ -126,10 +130,13 @@ app.get('/', async (req, res) => {
         return res.render('index', { user: req.user });
     } else {
         req.setFlash('type', 'info');
-        req.setFlash('message', 'Please sign in first');
+        req.setFlash('message', req.t('auth.pleaseSignInFirst'));
         res.redirect('signin');
     }
 });
+
+// --- Language switcher ---
+app.post('/language', languageHandler);
 
 // --- Authentication routes ---
 app.get('/signin', checkNotAuthenticated, (req, res) => {
@@ -149,7 +156,7 @@ app.post('/signin', (req, res, next) => {
 
         if (!user) {
             req.setFlash('type', 'info');
-            req.setFlash('message', info.message || 'Login failed');
+            req.setFlash('message', req.t(info.message || 'auth.loginFailed'));
             req.setFlash('username', req.body.username);
             return res.redirect('/signin');
         }
@@ -250,13 +257,13 @@ app.post('/collections/:name/embeddings/:documentid', checkAuthenticatedJson, as
 
 // 404 handler
 app.use((req, res, next) => {
-    res.status(404).render('error', { error: 'Not Found' });
+    res.status(404).render('error', { error: req.t('error.notFound') });
 });
 
 // global error handler
 app.use((err, req, res, next) => {
     console.log(err.stack);
-    res.status(500).json({ error: 'Error' });
+    res.status(500).json({ error: req.t ? req.t('error.generic') : 'Error' });
 });
 
 app.listen(port, "127.0.0.1", () => {

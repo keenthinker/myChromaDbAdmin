@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<%= locale %>">
 
 <head>
     <meta charset="UTF-8">
@@ -7,6 +7,11 @@
     <title>myChromaDbAdmin</title>
     <link href="./css/style.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        window.__i18n = { locale: '<%= locale %>', phrases: <%- phrasesJson %> };
+    </script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/node-polyglot/2.6.0/index.min.js"></script>
+    <script defer src="/js/i18n.js"></script>
     <script defer src="/js/chroma.js"></script>
     <script defer src="/js/client.js"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -41,7 +46,7 @@
                         <a href="/" @click.prevent="showDashboard" class="hover:text-white transition-colors">myChromaDbAdmin</a>
                     </h1>
                 </div>
-                <p class="text-[10px] text-slate-500 uppercase tracking-widest ml-[40px]">Vector Store Manager</p>
+                <p class="text-[10px] text-slate-500 uppercase tracking-widest ml-[40px]"><%= t('app.tagline') %></p>
 
                 <!-- User section -->
                 <div class="mt-4 pt-4 border-t border-slate-800/50">
@@ -55,11 +60,11 @@
                         <div class="flex flex-1 items-center justify-between min-w-0">
                             <div class="flex flex-col overflow-hidden">
                                 <span class="text-sm font-medium text-slate-200 truncate"><%= user.username %></span>
-                                <span class="text-[10px] text-slate-500 uppercase tracking-wider">admin</span>
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider"><%= t('nav.admin') %></span>
                             </div>
                             
                             <!-- Settings link -->
-                            <a href="#" @click.prevent="showSettings()" class="text-slate-500 hover:text-slate-200 transition-colors p-1" title="Settings">
+                            <a href="#" @click.prevent="showSettings()" class="text-slate-500 hover:text-slate-200 transition-colors p-1" title="<%= t('nav.settings') %>">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -74,7 +79,7 @@
                             <svg class="w-4 h-4 text-slate-500 group-hover:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                             </svg>
-                            Logout
+                            <%= t('auth.logout') %>
                         </button>
                     </form>
                 </div>
@@ -83,11 +88,11 @@
 
             <div class="flex-1 overflow-auto py-2">
                 <div class="flex items-center justify-between px-4 mb-2">
-                    <span class="text-xs uppercase text-slate-400">Collections</span>
+                    <span class="text-xs uppercase text-slate-400"><%= t('nav.collections') %></span>
                     <button @click="editCollection(undefined)"
                         class="bg-indigo-600 text-white px-3 py-1.5 rounded text-xs hover:bg-indigo-500"
                         :disabled="globalError">
-                        Add Collection
+                        <%= t('nav.addCollection') %>
                     </button>
                 </div>
 
@@ -110,8 +115,17 @@
                 </div>
             </div>
 
-            <div class="px-4 py-3 border-t border-slate-800 text-xs text-slate-400">
-                Version <span x-text="packageVersion"></span>
+            <div class="px-4 py-3 border-t border-slate-800 text-xs text-slate-400 space-y-2">
+                <form action="/language" method="POST" class="flex items-center justify-between gap-2">
+                    <label for="languageSelect" class="text-xs uppercase text-slate-400"><%= t('app.language') %></label>
+                    <select id="languageSelect" name="locale" onchange="this.form.submit()"
+                        class="bg-slate-800 border border-slate-700 rounded text-xs px-2 py-1 text-slate-200">
+                        <% locales.forEach(function (code) { %>
+                            <option value="<%= code %>" <%= code === locale ? 'selected' : '' %>><%= code.toUpperCase() %></option>
+                        <% }); %>
+                    </select>
+                </form>
+                <div><%= t('app.version') %> <span x-text="packageVersion"></span></div>
             </div>
         </aside>
 
@@ -121,7 +135,7 @@
                 <!-- Dashboard -->
                 <template x-if="view === 'dashboard'">
                     <div class="p-8">
-                        <h1 class="text-3xl font-bold text-gray-900 mb-4">Dashboard</h1>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-4"><%= t('dashboard.title') %></h1>
                         <div id="stats" class="grid grid-cols-2 gap-6">
 
                             <div x-show="globalError"
@@ -134,9 +148,8 @@
                                     </svg>
                                 </div>
                                 <div class="flex flex-col">
-                                    <p class="text-gray-500 leading-tight">Error</p>
-                                    <p class="text-lg font-bold text-gray-700 leading-tight">Something unexpected
-                                        happened. Is the Chroma instance running?</p>
+                                    <p class="text-gray-500 leading-tight"><%= t('dashboard.error') %></p>
+                                    <p class="text-lg font-bold text-gray-700 leading-tight"><%= t('dashboard.errorMessage') %></p>
                                 </div>
                             </div>
 
@@ -149,7 +162,7 @@
                                     </svg>
                                 </div>
                                 <div class="flex flex-col">
-                                    <p class="text-gray-500 leading-tight">Collections</p>
+                                    <p class="text-gray-500 leading-tight"><%= t('dashboard.collections') %></p>
                                     <p class="text-2xl font-bold text-gray-700 leading-tight"
                                         x-text="collections.length"></p>
                                 </div>
@@ -164,7 +177,7 @@
                                     </svg>
                                 </div>
                                 <div class="flex flex-col">
-                                    <p class="text-gray-500 leading-tight">Documents</p>
+                                    <p class="text-gray-500 leading-tight"><%= t('dashboard.documents') %></p>
                                     <p class="text-2xl font-bold text-gray-700 leading-tight" x-text="documentsCount">
                                     </p>
                                 </div>
@@ -180,7 +193,7 @@
                                 </div>
                                 <div class="flex flex-col">
                                     <p class="text-gray-500 leading-tight">
-                                        Database address
+                                        <%= t('dashboard.databaseAddress') %>
                                     </p>
                                     <p class="text-lg font-bold text-gray-700 leading-tight" x-text="databaseAddress">
                                     </p>
@@ -197,7 +210,7 @@
                                     </svg>
                                 </div>
                                 <div class="flex flex-col">
-                                    <p class="text-gray-500 leading-tight">Database version</p>
+                                    <p class="text-gray-500 leading-tight"><%= t('dashboard.databaseVersion') %></p>
                                     <p class="text-lg font-bold text-gray-700 leading-tight" x-text="version"></p>
                                 </div>
                             </div>
@@ -218,18 +231,15 @@
                                 </h1>
                                 <p class="text-xs text-gray-400 font-mono mt-1" x-text="currentCollection.id"></p>
                                 <button id="backBtn" @click="showDashboard"
-                                    class="text-sm text-chroma-600 hover:text-chroma-500">← Back</button>
+                                    class="text-sm text-chroma-600 hover:text-chroma-500"><%= t('collection.back') %></button>
                             </div>
                             <div class="flex gap-2">
                                 <button id="addDocBtn" @click="editDocument(null)"
-                                    class="bg-chroma-600 text-white px-3 py-1.5 rounded text-sm hover:bg-chroma-500">Add
-                                    Document</button>
+                                    class="bg-chroma-600 text-white px-3 py-1.5 rounded text-sm hover:bg-chroma-500"><%= t('collection.addDocument') %></button>
                                 <button id="renameColBtn" @click="editCollection(currentCollection)"
-                                    class="bg-blue-100 border border-blue-600 text-blue-600 px-3 py-1.5 rounded text-sm hover:text-blue-800">Edit
-                                    Collection</button>
+                                    class="bg-blue-100 border border-blue-600 text-blue-600 px-3 py-1.5 rounded text-sm hover:text-blue-800"><%= t('collection.edit') %></button>
                                 <button id="deleteColBtn" @click="editCollection(currentCollection, true)"
-                                    class="bg-red-100 border border-red-600 text-red-600 px-3 py-1.5 rounded text-sm hover:text-red-800">Delete
-                                    Collection</button>
+                                    class="bg-red-100 border border-red-600 text-red-600 px-3 py-1.5 rounded text-sm hover:text-red-800"><%= t('collection.delete') %></button>
                             </div>
                         </div>
                         <!-- Search bar control -->
@@ -239,8 +249,8 @@
                                 <select 
                                     x-model="searchType" 
                                     class="w-full px-2 py-1.5 bg-gray-50 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-chroma-600 focus:border-chroma-600 font-medium text-gray-700">
-                                    <option value="similarity">🤖 Semantic Search</option>
-                                    <option value="exact">🔤 Exact Match</option>
+                                    <option value="similarity"><%= t('search.semantic') %></option>
+                                    <option value="exact"><%= t('search.exact') %></option>
                                 </select>
                             </div>
 
@@ -250,20 +260,20 @@
                                     type="text" 
                                     x-model="searchQuery" 
                                     @keydown.enter="executeSearch()"
-                                    :placeholder="searchType === 'similarity' ? 'Search documents by semantic similarity...' : 'Search for exact text contains...'" 
+                                    :placeholder="searchType === 'similarity' ? $t('search.semanticPlaceholder') : $t('search.exactPlaceholder')" 
                                     class="w-full pl-3 pr-10 py-1.5 bg-gray-50 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-chroma-600 focus:border-chroma-600"/>
                                 <button 
                                     x-show="searchQuery.length > 0" 
                                     @click="resetSearch()" 
                                     class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
-                                    title="Reset search">
+                                    title="<%= t('search.reset') %>">
                                     ✕
                                 </button>
                             </div>
                             <button 
                                 @click="executeSearch()" 
                                 class="w-full sm:w-auto bg-chroma-600 text-white px-4 py-1.5 rounded text-sm hover:bg-chroma-500 font-medium whitespace-nowrap">
-                                Search
+                                <%= t('search.button') %>
                             </button>
                         </div>
                         <!-- Documents table -->
@@ -272,14 +282,14 @@
                                 <table class="min-w-full divide-y divide-gray-200">
                                     <thead class="bg-gray-50 sticky top-0">
                                         <tr>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Document</th>
-                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Metadata</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"><%= t('table.id') %></th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"><%= t('table.document') %></th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"><%= t('table.metadata') %></th>
                                             <!-- Shows vector distance (score) when searching -->
                                             <!-- <template x-if="isSearching"> -->
-                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Match %</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"><%= t('table.match') %></th>
                                             <!-- </template> -->
-                                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase"><%= t('table.actions') %></th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-gray-200">
@@ -309,16 +319,16 @@
                                                 <td class="px-6 py-4 text-right">
                                                     <button @click="editDocument(doc)"
                                                         class="border border-blue-600 text-blue-600 hover:text-blue-800 text-sm edit-item-btn bg-blue-100 rounded py-1 px-2"
-                                                        :data-id="doc.id">View / Edit</button>
+                                                        :data-id="doc.id"><%= t('table.viewEdit') %></button>
                                                     <button @click="editDocument(doc, true)"
                                                         class="border border-red-600 text-red-600 hover:text-red-800 text-sm delete-item-btn bg-red-100 rounded py-1 px-2"
-                                                        :data-id="doc.id">Delete</button>
+                                                        :data-id="doc.id"><%= t('table.delete') %></button>
                                                 </td>
                                             </tr>
                                         </template>
                                         <template x-if="documents.length === 0">
                                             <tr>
-                                                <td :colspan="isSearching ? 5 : 4" class="px-6 py-8 text-center text-gray-400">No documents found</td>
+                                                <td :colspan="isSearching ? 5 : 4" class="px-6 py-8 text-center text-gray-400"><%= t('table.noDocuments') %></td>
                                             </tr>
                                         </template>
                                     </tbody>
@@ -331,16 +341,16 @@
                                     <span x-text="footerTableItemsPagingText"></span>
                                 </template>
                                 <template x-if="isSearching">
-                                    <span class="text-amber-700 font-medium">Showing top 10 vector matches for "<span x-text="searchQuery"></span>"</span>
+                                    <span class="text-amber-700 font-medium" x-text="$t('search.showingTop', { query: searchQuery })"></span>
                                 </template>
                                 
                                 <div class="space-x-2">
                                     <button id="prevBtn" class="disabled:opacity-50 text-chroma-600 font-medium"
                                         @click="footerTableItemsPagingPreviousClick(currentCollection)"
-                                        :disabled="footerTableItemsPagingPreviousDisabled || isSearching">Previous</button>
+                                        :disabled="footerTableItemsPagingPreviousDisabled || isSearching"><%= t('table.previous') %></button>
                                     <button id="nextBtn" class="disabled:opacity-50 text-chroma-600 font-medium"
                                         @click="footerTableItemsPagingNextClick(currentCollection)"
-                                        :disabled="footerTableItemsPagingNextDisabled || isSearching">Next</button>
+                                        :disabled="footerTableItemsPagingNextDisabled || isSearching"><%= t('table.next') %></button>
                                 </div>
                             </div>
                         </div>
@@ -355,7 +365,7 @@
                         <div class="mb-6">
                             <button id="backBtn" @click="openCollection(currentCollection)"
                                 class="text-sm text-chroma-600 hover:text-chroma-500">
-                                ← Back
+                                <%= t('collection.back') %>
                             </button>
                             <h1 class="text-2xl font-bold text-gray-900 mt-1">
                                 <span x-text="currentCollectionEdit.headerText"></span>
@@ -370,7 +380,7 @@
                                 <!-- Name -->
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">
-                                        Collection Name
+                                        <%= t('collection.name') %>
                                     </label>
                                     <input id="collectionNameInput" type="text" value="${name}"
                                         placeholder="collection_name"
@@ -381,19 +391,19 @@
                                 <!-- Vector Space -->
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">
-                                        Vector Space
+                                        <%= t('collection.vectorSpace') %>
                                     </label>
 
                                     <select id="collectionSpaceSelect" x-model="currentCollectionEdit.space"
                                         class="w-full border border-gray-300 rounded px-3 py-2 bg-white text-sm focus:outline-none focus:ring-1 focus:ring-chroma-500"
                                         :disabled="!currentCollectionEdit.isNew">
-                                        <option value="cosine">cosine (cosine similarity)</option>
-                                        <option value="l2">l2 (squared l2)</option>
-                                        <option value="ip">ip (inner product)</option>
+                                        <option value="cosine"><%= t('collection.spaceCosine') %></option>
+                                        <option value="l2"><%= t('collection.spaceL2') %></option>
+                                        <option value="ip"><%= t('collection.spaceIp') %></option>
                                     </select>
 
                                     <p class="text-xs text-gray-400 mt-1">
-                                        Distance metric used by the HNSW index
+                                        <%= t('collection.spaceHint') %>
                                     </p>
                                 </div>
 
@@ -401,11 +411,11 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
                                         <label class="block text-xs font-medium text-gray-600">
-                                            Metadata
+                                            <%= t('metadata.title') %>
                                         </label>
                                         <button type="button" id="addMetaRowBtn" @click="addMetadata()"
                                             class="text-xs text-chroma-600 hover:text-chroma-500">
-                                            + Add field
+                                            <%= t('metadata.addField') %>
                                         </button>
                                     </div>
 
@@ -414,9 +424,9 @@
                                         <template x-for="(element, index) in currentCollectionEdit.metadata"
                                             :key="element.id">
                                             <div class="flex gap-2 items-center">
-                                                <input type="text" placeholder="key" x-model="element.key"
+                                                <input type="text" placeholder="<%= t('metadata.key') %>" x-model="element.key"
                                                     class="meta-key flex-1 border border-gray-300 rounded px-2 py-1 text-xs font-mono" />
-                                                <input type="text" placeholder="value" x-model="element.value"
+                                                <input type="text" placeholder="<%= t('metadata.value') %>" x-model="element.value"
                                                     class="meta-value flex-1 border border-gray-300 rounded px-2 py-1 text-xs font-mono" />
                                                 <button type="button" @click="removeMetadata(element.id)"
                                                     class="remove-meta text-red-500 hover:text-red-700 text-xs px-1">
@@ -435,21 +445,20 @@
                                     </button>
                                     <button type="button" id="cancelBtn" @click="openCollection(currentCollection)"
                                         class="px-4 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50">
-                                        Cancel
+                                        <%= t('common.cancel') %>
                                     </button>
                                 </div>
                                 <!-- Danger Zone -->
                                 <div x-show="!currentCollectionEdit.isNew" class="mt-12 pt-6 border-t border-red-100">
-                                    <h3 class="text-sm font-semibold text-red-600 mb-1">Danger Zone</h3>
-                                    <p class="text-xs text-gray-500 mb-4">Once you delete a collection, there is no
-                                        going back. Please be certain.</p>
+                                    <h3 class="text-sm font-semibold text-red-600 mb-1"><%= t('collection.dangerZone') %></h3>
+                                    <p class="text-xs text-gray-500 mb-4"><%= t('collection.deleteWarning') %></p>
 
                                     <div
                                         class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center justify-between">
                                         <div>
-                                            <p class="text-sm font-bold text-gray-900">Delete this collection</p>
+                                            <p class="text-sm font-bold text-gray-900"><%= t('collection.deleteThis') %></p>
                                             <p class="text-xs text-gray-600">
-                                                Current: <span class="font-mono"
+                                                <%= t('collection.current') %> <span class="font-mono"
                                                     x-text="currentCollectionEdit.name"></span>
                                             </p>
                                         </div>
@@ -459,21 +468,20 @@
                                             <button x-show="!currentCollectionEdit.confirmDelete"
                                                 @click="currentCollectionEdit.confirmDelete = true" type="button"
                                                 class="bg-white text-red-600 border border-red-300 px-4 py-2 rounded text-sm font-medium hover:bg-red-50 transition-colors">
-                                                Delete...
+                                                <%= t('common.deleteEllipsis') %>
                                             </button>
 
                                             <div x-show="currentCollectionEdit.confirmDelete" x-cloak
                                                 class="flex items-center gap-2">
-                                                <span class="text-xs font-medium text-red-700 animate-pulse">Are you
-                                                    sure?</span>
+                                                <span class="text-xs font-medium text-red-700 animate-pulse"><%= t('common.areYouSure') %></span>
                                                 <button @click="deleteCollection(currentCollection)" type="button"
                                                     class="bg-red-600 text-white px-3 py-2 rounded text-xs font-bold hover:bg-red-700 shadow-sm">
-                                                    Yes, Delete
+                                                    <%= t('common.yesDelete') %>
                                                 </button>
                                                 <button @click="currentCollectionEdit.confirmDelete = false"
                                                     type="button"
                                                     class="text-gray-500 hover:text-gray-700 text-xs px-2 py-1">
-                                                    Cancel
+                                                    <%= t('common.cancel') %>
                                                 </button>
                                             </div>
                                         </div>
@@ -492,13 +500,13 @@
                             <div>
                                 <button id="backToListBtn" @click="openCollection(currentCollection)"
                                     class="text-sm text-chroma-600 hover:text-chroma-500 mb-1">
-                                    ← Back to list
+                                    <%= t('document.backToList') %>
                                 </button>
                                 <h1 class="text-2xl font-bold text-gray-900">
                                     <span x-text="currentDocumentEdit.headerText"></span>
                                 </h1>
                                 <p class="text-xs text-gray-400 font-mono mt-1">
-                                    Collection: <span x-text="currentCollection._name"></span>
+                                    <%= t('document.collection') %> <span x-text="currentCollection._name"></span>
                                 </p>
                             </div>
                         </div>
@@ -508,17 +516,17 @@
                             <div class="max-w-5xl mx-auto space-y-5"><!-- remove to have full width -->
                                 <!-- ID -->
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600 mb-1">ID</label>
+                                    <label class="block text-xs font-medium text-gray-600 mb-1"><%= t('document.id') %></label>
                                     <input id="editDocId" type="text" x-model="currentDocumentEdit.id"
-                                        placeholder="Document ID"
+                                        placeholder="<%= t('document.idPlaceholder') %>"
                                         class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-sm bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors"
                                         required />
                                 </div>
 
                                 <!-- Document -->
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600 mb-1">Document Content</label>
-                                    <textarea id="editDocContent" rows="4" placeholder="Document content"
+                                    <label class="block text-xs font-medium text-gray-600 mb-1"><%= t('document.content') %></label>
+                                    <textarea id="editDocContent" rows="4" placeholder="<%= t('document.contentPlaceholder') %>"
                                         class="w-full border border-gray-300 rounded px-3 py-2 font-mono text-sm bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors"
                                         x-model="currentDocumentEdit.document"></textarea>
                                 </div>
@@ -526,10 +534,10 @@
                                 <!-- Metadata -->
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
-                                        <label class="block text-xs font-medium text-gray-600">Metadata</label>
+                                        <label class="block text-xs font-medium text-gray-600"><%= t('metadata.title') %></label>
                                         <button type="button" id="addMetaRowBtn" @click="addMetadataDocument()"
                                             class="text-xs text-chroma-600 hover:text-chroma-500">
-                                            + Add field
+                                            <%= t('metadata.addField') %>
                                         </button>
                                     </div>
 
@@ -538,9 +546,9 @@
                                         <template x-for="(element, index) in currentDocumentEdit.metadata"
                                             :key="element.id">
                                             <div class="flex gap-2 items-center" x-show="element.value !== null">
-                                                <input type="text" placeholder="key" x-model="element.key"
+                                                <input type="text" placeholder="<%= t('metadata.key') %>" x-model="element.key"
                                                     class="meta-key flex-1 border border-gray-300 rounded px-2 py-1 text-xs font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors" />
-                                                <input type="text" placeholder="value"
+                                                <input type="text" placeholder="<%= t('metadata.value') %>"
                                                     x-model="element.value"
                                                     class="meta-value flex-1 border border-gray-300 rounded px-2 py-1 text-xs font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-colors" />
                                                 <button type="button" @click="removeMetadataDocument(element.id)"
@@ -571,21 +579,20 @@
                                     </button>
                                     <button type="button" id="cancelEditBtn" @click="openCollection(currentCollection)"
                                         class="px-4 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50">
-                                        Cancel
+                                        <%= t('common.cancel') %>
                                     </button>
                                 </div>
                                 <!-- Delete Document Zone -->
                                 <div x-show="!currentDocumentEdit.isNew" class="mt-12 pt-6 border-t border-red-100">
-                                    <h3 class="text-sm font-semibold text-red-600 mb-1">Danger Zone</h3>
-                                    <p class="text-xs text-gray-500 mb-4">Once you delete a document, there is no
-                                        going back. Please be certain.</p>
+                                    <h3 class="text-sm font-semibold text-red-600 mb-1"><%= t('document.dangerZone') %></h3>
+                                    <p class="text-xs text-gray-500 mb-4"><%= t('document.deleteWarning') %></p>
 
                                     <div
                                         class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center justify-between">
                                         <div>
-                                            <p class="text-sm font-bold text-gray-900">Delete this document</p>
+                                            <p class="text-sm font-bold text-gray-900"><%= t('document.deleteThis') %></p>
                                             <p class="text-xs text-gray-600">
-                                                ID: <span class="font-mono" x-text="currentDocumentEdit.id"></span>
+                                                <%= t('document.id') %>: <span class="font-mono" x-text="currentDocumentEdit.id"></span>
                                             </p>
                                         </div>
 
@@ -594,21 +601,20 @@
                                             <button x-show="!currentDocumentEdit.confirmDelete"
                                                 @click="currentDocumentEdit.confirmDelete = true" type="button"
                                                 class="bg-white text-red-600 border border-red-300 px-4 py-2 rounded text-sm font-medium hover:bg-red-50 transition-colors">
-                                                Delete...
+                                                <%= t('common.deleteEllipsis') %>
                                             </button>
 
                                             <div x-show="currentDocumentEdit.confirmDelete" x-cloak
                                                 class="flex items-center gap-2">
-                                                <span class="text-xs font-medium text-red-700 animate-pulse">Are you
-                                                    sure?</span>
+                                                <span class="text-xs font-medium text-red-700 animate-pulse"><%= t('common.areYouSure') %></span>
                                                 <button @click="deleteDocument(currentDocumentEdit.reference)"
                                                     type="button"
                                                     class="bg-red-600 text-white px-3 py-2 rounded text-xs font-bold hover:bg-red-700 shadow-sm">
-                                                    Yes, Delete
+                                                    <%= t('common.yesDelete') %>
                                                 </button>
                                                 <button @click="currentDocumentEdit.confirmDelete = false" type="button"
                                                     class="text-gray-500 hover:text-gray-700 text-xs px-2 py-1">
-                                                    Cancel
+                                                    <%= t('common.cancel') %>
                                                 </button>
                                             </div>
                                         </div>
@@ -623,18 +629,18 @@
                 <template x-if="view === 'settings'">
                     <div class="flex justify-center w-full p-8">
                         <div class="w-full max-w-4xl">
-                            <h1 class="text-3xl font-bold text-gray-900 mb-6">Settings</h1>
+                            <h1 class="text-3xl font-bold text-gray-900 mb-6"><%= t('settings.title') %></h1>
                             
                             <div class="grid gap-6">
                                 <!-- Profile card -->
                                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                                     <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
-                                        <h2 class="font-semibold text-gray-700">Profile Information</h2>
+                                        <h2 class="font-semibold text-gray-700"><%= t('settings.profileInformation') %></h2>
                                     </div>
                                     <div class="p-6 space-y-4">
                                         <div class="grid grid-cols-1 gap-4">
                                             <div>
-                                                <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Username</label>
+                                                <label class="block text-xs font-semibold text-gray-500 uppercase mb-1"><%= t('settings.username') %></label>
                                                 <input type="text" x-model="userSettings.username" readonly
                                                     class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-slate-900 outline-none transition-all">
                                             </div>

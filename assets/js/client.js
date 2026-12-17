@@ -5,7 +5,7 @@ function app() {
         currentCollection: null,
         documents: [],
         documentsCount: 0,
-        version: "unknown",
+        version: window.t('common.unknown'),
         currentOffset: 0,
         footerTableItemsPagingText: "",
         footerTableItemsPagingPreviousDisabled: true,
@@ -103,8 +103,8 @@ function app() {
                 this.currentCollectionEdit.metadata = metadataArray.sort((mdi1, mdi2) => mdi1.key.localeCompare(mdi2.key)); //;clone._metadata || [];
                 this.currentCollectionEdit.space = clone._configuration.hnsw.space;
                 this.currentCollectionEdit.isNew = false;
-                this.currentCollectionEdit.headerText = `Edit Collection`;
-                this.currentCollectionEdit.buttonText = `Save Changes`;
+                this.currentCollectionEdit.headerText = window.t('collection.edit');
+                this.currentCollectionEdit.buttonText = window.t('collection.saveChanges');
                 this.currentCollectionEdit.confirmDelete = confirmDelete;
             } else {
                 this.currentCollectionEdit = {
@@ -112,8 +112,8 @@ function app() {
                     metadata: [],
                     space: "cosine",
                     isNew: true,
-                    headerText: "Create Collection",
-                    buttonText: "Create Collection",
+                    headerText: window.t('collection.create'),
+                    buttonText: window.t('collection.create'),
                     confirmDelete: false
                 };
             }
@@ -158,7 +158,7 @@ function app() {
 
         async itemsCount(col) {
             const count = await client.countItems(col._name);
-            return `${count} items`;
+            return window.t('collection.itemsCount', { smart_count: count });
         },
 
         // document metadata fields handlers
@@ -201,9 +201,9 @@ function app() {
 
                 this.currentDocumentEdit.metadata = metadataArray.sort((mdi1, mdi2) => mdi1.key.localeCompare(mdi2.key)); // clone.metadata || {};
                 this.currentDocumentEdit.isNew = false;
-                this.currentDocumentEdit.headerText = `Edit Document`;
-                this.currentDocumentEdit.buttonText = `Save Changes`;
-                this.currentDocumentEdit.embeddingsText = 'Embeddings (read-only)';
+                this.currentDocumentEdit.headerText = window.t('document.edit');
+                this.currentDocumentEdit.buttonText = window.t('document.saveChanges');
+                this.currentDocumentEdit.embeddingsText = window.t('document.embeddingsReadOnly');
                 this.currentDocumentEdit.embeddings = JSON.stringify(documentEmbeddings.embeddings);
                 this.currentDocumentEdit.confirmDelete = confirmDelete;
                 this.currentDocumentEdit.reference = doc;
@@ -212,9 +212,9 @@ function app() {
                 this.currentDocumentEdit.document = '';
                 this.currentDocumentEdit.metadata = [];
                 this.currentDocumentEdit.isNew = true;
-                this.currentDocumentEdit.headerText = `Add Document`;
-                this.currentDocumentEdit.buttonText = `Add Document`;
-                this.currentDocumentEdit.embeddingsText = 'Embeddings (will be generated)';
+                this.currentDocumentEdit.headerText = window.t('document.add');
+                this.currentDocumentEdit.buttonText = window.t('document.add');
+                this.currentDocumentEdit.embeddingsText = window.t('document.embeddingsGenerated');
                 this.currentDocumentEdit.embeddings = JSON.stringify([]);
                 this.currentDocumentEdit.confirmDelete = false;
                 this.currentDocumentEdit.reference = doc;
@@ -239,7 +239,7 @@ function app() {
         async footerTableItems(col) {
             const count = await client.countItems(col._name);
             const LIMIT = await this.LIMIT();
-            this.footerTableItemsPagingText = `Showing ${this.currentOffset + 1}-${Math.min(this.currentOffset + LIMIT, count)} of ${count}`;
+            this.footerTableItemsPagingText = window.t('table.paging', { from: this.currentOffset + 1, to: Math.min(this.currentOffset + LIMIT, count), count });
             return this.footerTableItemsPagingText;
         },
 

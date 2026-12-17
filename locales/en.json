@@ -1,0 +1,114 @@
+{
+  "app": {
+    "tagline": "Vector Store Manager",
+    "version": "Version",
+    "language": "Language"
+  },
+  "auth": {
+    "signInTitle": "Sign in to manage your Vector Store",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign In",
+    "authenticating": "Authenticating...",
+    "logout": "Logout",
+    "loginFailed": "Login failed",
+    "pleaseSignInFirst": "Please sign in first",
+    "headsUp": "Heads up:"
+  },
+  "nav": {
+    "settings": "Settings",
+    "collections": "Collections",
+    "addCollection": "Add Collection",
+    "admin": "admin"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "error": "Error",
+    "errorMessage": "Something unexpected happened. Is the Chroma instance running?",
+    "collections": "Collections",
+    "documents": "Documents",
+    "databaseAddress": "Database address",
+    "databaseVersion": "Database version"
+  },
+  "collection": {
+    "itemsCount": "%{smart_count} item |||| %{smart_count} items",
+    "back": "← Back",
+    "addDocument": "Add Document",
+    "edit": "Edit Collection",
+    "delete": "Delete Collection",
+    "create": "Create Collection",
+    "name": "Collection Name",
+    "vectorSpace": "Vector Space",
+    "spaceCosine": "cosine (cosine similarity)",
+    "spaceL2": "l2 (squared l2)",
+    "spaceIp": "ip (inner product)",
+    "spaceHint": "Distance metric used by the HNSW index",
+    "saveChanges": "Save Changes",
+    "dangerZone": "Danger Zone",
+    "deleteWarning": "Once you delete a collection, there is no going back. Please be certain.",
+    "deleteThis": "Delete this collection",
+    "current": "Current:"
+  },
+  "search": {
+    "semantic": "🤖 Semantic Search",
+    "exact": "🔤 Exact Match",
+    "semanticPlaceholder": "Search documents by semantic similarity...",
+    "exactPlaceholder": "Search for exact text contains...",
+    "reset": "Reset search",
+    "button": "Search",
+    "showingTop": "Showing top 10 vector matches for \"%{query}\""
+  },
+  "table": {
+    "id": "ID",
+    "document": "Document",
+    "metadata": "Metadata",
+    "match": "Match %",
+    "actions": "Actions",
+    "viewEdit": "View / Edit",
+    "delete": "Delete",
+    "noDocuments": "No documents found",
+    "previous": "Previous",
+    "next": "Next",
+    "paging": "Showing %{from}-%{to} of %{count}"
+  },
+  "document": {
+    "backToList": "← Back to list",
+    "add": "Add Document",
+    "edit": "Edit Document",
+    "collection": "Collection:",
+    "id": "ID",
+    "idPlaceholder": "Document ID",
+    "content": "Document Content",
+    "contentPlaceholder": "Document content",
+    "embeddingsReadOnly": "Embeddings (read-only)",
+    "embeddingsGenerated": "Embeddings (will be generated)",
+    "saveChanges": "Save Changes",
+    "dangerZone": "Danger Zone",
+    "deleteWarning": "Once you delete a document, there is no going back. Please be certain.",
+    "deleteThis": "Delete this document"
+  },
+  "metadata": {
+    "title": "Metadata",
+    "addField": "+ Add field",
+    "key": "key",
+    "value": "value"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "deleteEllipsis": "Delete...",
+    "areYouSure": "Are you sure?",
+    "yesDelete": "Yes, Delete",
+    "unknown": "unknown"
+  },
+  "settings": {
+    "title": "Settings",
+    "profileInformation": "Profile Information",
+    "username": "Username"
+  },
+  "error": {
+    "unexpected": "Something unexpected happened! 😕",
+    "notFound": "Not Found",
+    "notAuthenticated": "Not authenticated",
+    "generic": "Error"
+  }
+}

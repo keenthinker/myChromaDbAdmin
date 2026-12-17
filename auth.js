@@ -9,7 +9,7 @@ export function checkAuthenticatedJson(req, res, next) {
     if (req.isAuthenticated()) {
         return next(); // proceed to handler
     }
-    res.status(401).json({ error: 'Not authenticated' });
+    res.status(401).json({ error: req.t ? req.t('error.notAuthenticated') : 'Not authenticated' });
 }
 
 export function checkNotAuthenticated(req, res, next) {
