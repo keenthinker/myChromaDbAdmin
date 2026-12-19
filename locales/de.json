@@ -1,0 +1,114 @@
+{
+  "app": {
+    "tagline": "Vector Store Manager",
+    "version": "Version",
+    "language": "Sprache"
+  },
+  "auth": {
+    "signInTitle": "Anmelden, um deinen Vector Store zu verwalten",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "signIn": "Anmelden",
+    "authenticating": "Anmeldung läuft...",
+    "logout": "Abmelden",
+    "loginFailed": "Anmeldung fehlgeschlagen",
+    "pleaseSignInFirst": "Bitte zuerst anmelden",
+    "headsUp": "Achtung:"
+  },
+  "nav": {
+    "settings": "Einstellungen",
+    "collections": "Collections",
+    "addCollection": "Collection hinzufügen",
+    "admin": "Admin"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "error": "Fehler",
+    "errorMessage": "Etwas Unerwartetes ist passiert. Läuft die Chroma-Instanz?",
+    "collections": "Collections",
+    "documents": "Dokumente",
+    "databaseAddress": "Datenbankadresse",
+    "databaseVersion": "Datenbankversion"
+  },
+  "collection": {
+    "itemsCount": "%{smart_count} Eintrag |||| %{smart_count} Einträge",
+    "back": "← Zurück",
+    "addDocument": "Dokument hinzufügen",
+    "edit": "Collection bearbeiten",
+    "delete": "Collection löschen",
+    "create": "Collection erstellen",
+    "name": "Collection-Name",
+    "vectorSpace": "Vektorraum",
+    "spaceCosine": "cosine (Kosinus-Ähnlichkeit)",
+    "spaceL2": "l2 (quadriertes l2)",
+    "spaceIp": "ip (inneres Produkt)",
+    "spaceHint": "Distanzmetrik des HNSW-Index",
+    "saveChanges": "Änderungen speichern",
+    "dangerZone": "Gefahrenzone",
+    "deleteWarning": "Nach dem Löschen einer Collection gibt es kein Zurück. Bitte sicher sein.",
+    "deleteThis": "Diese Collection löschen",
+    "current": "Aktuell:"
+  },
+  "search": {
+    "semantic": "🤖 Semantische Suche",
+    "exact": "🔤 Exakte Übereinstimmung",
+    "semanticPlaceholder": "Dokumente per semantischer Ähnlichkeit suchen...",
+    "exactPlaceholder": "Nach exakt enthaltenem Text suchen...",
+    "reset": "Suche zurücksetzen",
+    "button": "Suchen",
+    "showingTop": "Top 10 Vektor-Treffer für \"%{query}\""
+  },
+  "table": {
+    "id": "ID",
+    "document": "Dokument",
+    "metadata": "Metadaten",
+    "match": "Treffer %",
+    "actions": "Aktionen",
+    "viewEdit": "Ansehen / Bearbeiten",
+    "delete": "Löschen",
+    "noDocuments": "Keine Dokumente gefunden",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "paging": "%{from}–%{to} von %{count}"
+  },
+  "document": {
+    "backToList": "← Zurück zur Liste",
+    "add": "Dokument hinzufügen",
+    "edit": "Dokument bearbeiten",
+    "collection": "Collection:",
+    "id": "ID",
+    "idPlaceholder": "Dokument-ID",
+    "content": "Dokumentinhalt",
+    "contentPlaceholder": "Dokumentinhalt",
+    "embeddingsReadOnly": "Embeddings (schreibgeschützt)",
+    "embeddingsGenerated": "Embeddings (werden generiert)",
+    "saveChanges": "Änderungen speichern",
+    "dangerZone": "Gefahrenzone",
+    "deleteWarning": "Nach dem Löschen eines Dokuments gibt es kein Zurück. Bitte sicher sein.",
+    "deleteThis": "Dieses Dokument löschen"
+  },
+  "metadata": {
+    "title": "Metadaten",
+    "addField": "+ Feld hinzufügen",
+    "key": "Schlüssel",
+    "value": "Wert"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "deleteEllipsis": "Löschen...",
+    "areYouSure": "Sicher?",
+    "yesDelete": "Ja, löschen",
+    "unknown": "unbekannt"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profileInformation": "Profilinformationen",
+    "username": "Benutzername"
+  },
+  "error": {
+    "unexpected": "Etwas Unerwartetes ist passiert! 😕",
+    "notFound": "Nicht gefunden",
+    "notAuthenticated": "Nicht angemeldet",
+    "generic": "Fehler"
+  }
+}

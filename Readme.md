@@ -144,8 +144,20 @@ The following items outline planned improvements and features for upcoming relea
   - Add useful keyboard shortcuts
 - [x] Implement user management (1): login/authentication
 - [ ] Implement user management (2): basic access control (e.g. restrict users to specific collections)
-- [ ] Add internationalization (i18n) and translation support
+- [x] Add internationalization (i18n) and translation support (English/German via Polyglot.js)
 
+
+## Internationalization (i18n)
+
+The UI is available in English and German, powered by [Polyglot.js](https://airbnb.io/polyglot.js/)
+(`node-polyglot`). The language can be switched in the sidebar (or on the sign-in page);
+the choice is stored in the session and a `lang` cookie. Without an explicit choice,
+the browser's `Accept-Language` header is used, with English as fallback.
+
+Translations live in `locales/en.json` and `locales/de.json`. To add a language, copy
+`en.json`, translate the values, and register the new locale in `i18n.js`
+(`SUPPORTED_LOCALES` and the `catalogs` map). Keys missing in a translation fall back
+to English automatically.
 
 ## Feedback, Issues and Support
 
