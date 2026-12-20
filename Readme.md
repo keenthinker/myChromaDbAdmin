@@ -158,7 +158,7 @@ The following items outline planned improvements and features for upcoming relea
   - Add useful keyboard shortcuts
 - [x] Implement user management (1): login/authentication
 - [ ] Implement user management (2): basic access control (e.g. restrict users to specific collections)
-- [x] Add internationalization (i18n) and translation support (English/German at the moment via Polyglot.js)
+- [x] Add internationalization (i18n) and translation support (currently English and German via Polyglot.js; more languages planned)
 
 
 ## Internationalization (i18n)
