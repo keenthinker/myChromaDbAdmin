@@ -5,7 +5,7 @@
 ![Image](./documentation/myChromaDbAdmin-11.png)
 
 ## Disclaimer
-This is an independent personal project not affiliated with or sponsored by [Chroma](https://www.trychroma.com/).
+This is an independent personal project not affiliated with or sponsored by [Chroma (Replit)](https://www.trychroma.com/).
 
 ## Overview
 
@@ -13,21 +13,15 @@ The myChromaDbAdmin is a webpage that helps you navigate, manage, and interact w
 
 ## Coming from Chroma Cloud?
 
-Chroma Cloud is winding down: writes were disabled on December 7, 2026, and
-reads will be disabled on December 22, 2026. See Chroma's official
-[wind-down timeline](https://www.trychroma.com/cloud-wind-down).
+Chroma Cloud is winding down: writes were disabled on December 7, 2026, and reads will be disabled on December 22, 2026. See Chroma's official [wind-down timeline](https://www.trychroma.com/cloud-wind-down).
 
-If you are moving your collections to a self-hosted, open-source ChromaDB
-instance, myChromaDbAdmin can help you inspect and manage the result:
+If you are moving your collections to a self-hosted, open-source ChromaDB instance, myChromaDbAdmin can help you inspect and manage the result:
 
-1. Export or migrate your data from Chroma Cloud before December 22, 2026,
-   following Chroma's guidance.
+1. Export or migrate your data from Chroma Cloud before December 22, 2026, following Chroma's guidance.
 2. Start your own ChromaDB instance and point myChromaDbAdmin at it.
-3. Browse your collections and documents in the browser to verify that
-   everything arrived — and keep managing them there afterwards.
+3. Browse your collections and documents in the browser to verify that everything arrived - and keep managing them there afterwards.
 
-myChromaDbAdmin does not export data from Chroma Cloud itself; it is an
-unofficial admin WebUI for the Chroma instance you run yourself.
+myChromaDbAdmin does not export data from Chroma Cloud itself; it is an unofficial admin WebUI for the Chroma instance you run yourself.
 
 ## Why is it called myChromaDbAdmin?
 The name **myChromaDbAdmin** is directly inspired by [phpMyAdmin](https://www.phpmyadmin.net/), a tool I frequently use and admire. Just as phpMyAdmin provides a powerful web interface for managing MySQL/MariaDb databases, this app aims to provide the same ease of use and accessibility for ChromaDB. 🙂
@@ -162,7 +156,7 @@ The following items outline planned improvements and features for upcoming relea
   - Add useful keyboard shortcuts
 - [x] Implement user management (1): login/authentication
 - [ ] Implement user management (2): basic access control (e.g. restrict users to specific collections)
-- [x] Add internationalization (i18n) and translation support (English/German via Polyglot.js)
+- [x] Add internationalization (i18n) and translation support (English/German at the moment via Polyglot.js)
 
 
 ## Internationalization (i18n)
