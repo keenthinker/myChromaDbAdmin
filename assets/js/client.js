@@ -20,7 +20,8 @@ function app() {
         },
         searchQuery: '',
         isSearching: false,
-        searchType: 'similarity', 
+        searchType: 'similarity',
+        showShortcuts: false,
 
         async LIMIT() {
             return 10;
@@ -41,6 +42,47 @@ function app() {
                 this.version = await client.version();
                 this.collections = await client.listCollections();
                 this.documentsCount = await client.countAllDocuments();
+            }
+        },
+
+        // Keyboard shortcuts: / search, n new, Esc back, ? help.
+        // Context-aware: actions depend on the current view, and typing
+        // in a form field never triggers a shortcut.
+        handleShortcut(event) {
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+            const target = event.target;
+            const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
+                || target.tagName === 'SELECT' || target.isContentEditable);
+            if (typing) {
+                if (event.key === 'Escape') target.blur();
+                return;
+            }
+            if (this.showShortcuts) {
+                if (event.key === 'Escape' || event.key === '?') this.showShortcuts = false;
+                return;
+            }
+            switch (event.key) {
+                case '/':
+                    if (this.view === 'collection') {
+                        event.preventDefault();
+                        document.getElementById('searchInput')?.focus();
+                    }
+                    break;
+                case 'n':
+                    if (this.view === 'dashboard') this.editCollection(undefined);
+                    else if (this.view === 'collection') this.editDocument(null);
+                    break;
+                case '?':
+                    this.showShortcuts = true;
+                    break;
+                case 'Escape':
+                    if (this.view === 'collectionEdit' || this.view === 'documentEdit') {
+                        if (this.currentCollection) this.openCollection(this.currentCollection);
+                        else this.showDashboard();
+                    } else if (this.view === 'collection' || this.view === 'settings') {
+                        this.showDashboard();
+                    }
+                    break;
             }
         },
 

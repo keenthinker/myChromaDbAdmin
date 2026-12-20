@@ -155,7 +155,7 @@ The following items outline planned improvements and features for upcoming relea
   - Metadata key/value pairs sorted alphabetically by key
 - [ ] Improve accessibility:
   - Correct tab order
-  - Add useful keyboard shortcuts
+  - Add useful keyboard shortcuts (`/` search, `n` new, `Esc` back, `?` help)
 - [x] Implement user management (1): login/authentication
 - [ ] Implement user management (2): basic access control (e.g. restrict users to specific collections)
 - [x] Add internationalization (i18n) and translation support (currently English and German via Polyglot.js; more languages planned)

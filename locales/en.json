@@ -110,5 +110,12 @@
     "notFound": "Not Found",
     "notAuthenticated": "Not authenticated",
     "generic": "Error"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "search": "Focus search (in a collection)",
+    "newItem": "New collection / document",
+    "back": "Back / close",
+    "help": "Show this help"
   }
 }
