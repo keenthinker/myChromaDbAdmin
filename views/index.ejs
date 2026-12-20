@@ -17,7 +17,7 @@
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
-<body class="bg-gray-100 h-screen overflow-hidden" x-data="app()">
+<body class="bg-gray-100 h-screen overflow-hidden" x-data="app()" @keydown.window="handleShortcut($event)">
     <script>
         window.userData = {
             username: '<%= locals.user ? user.username : "" %>'
@@ -256,9 +256,10 @@
 
                             <!-- Search input controls -->
                             <div class="relative flex-1 w-full">
-                                <input 
-                                    type="text" 
-                                    x-model="searchQuery" 
+                                <input
+                                    id="searchInput"
+                                    type="text"
+                                    x-model="searchQuery"
                                     @keydown.enter="executeSearch()"
                                     :placeholder="searchType === 'similarity' ? $t('search.semanticPlaceholder') : $t('search.exactPlaceholder')" 
                                     class="w-full pl-3 pr-10 py-1.5 bg-gray-50 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-chroma-600 focus:border-chroma-600"/>
@@ -692,6 +693,40 @@
 
             </div>
         </main>
+    </div>
+
+    <!-- Keyboard shortcuts help (toggle with ?) -->
+    <div x-show="showShortcuts" x-cloak
+         class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+         @click.self="showShortcuts = false">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-900"><%= t('shortcuts.title') %></h2>
+                <button @click="showShortcuts = false" class="text-gray-400 hover:text-gray-600 text-lg leading-none">✕</button>
+            </div>
+            <dl class="space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                    <dt class="text-gray-600"><%= t('shortcuts.search') %></dt>
+                    <dd><kbd class="px-2 py-0.5 bg-gray-100 border border-gray-300 rounded font-mono text-xs">/</kbd></dd>
+                </div>
+                <div class="flex items-center justify-between">
+                    <dt class="text-gray-600"><%= t('shortcuts.newItem') %></dt>
+                    <dd><kbd class="px-2 py-0.5 bg-gray-100 border border-gray-300 rounded font-mono text-xs">n</kbd></dd>
+                </div>
+                <div class="flex items-center justify-between">
+                    <dt class="text-gray-600"><%= t('shortcuts.editCollection') %></dt>
+                    <dd><kbd class="px-2 py-0.5 bg-gray-100 border border-gray-300 rounded font-mono text-xs">e</kbd></dd>
+                </div>
+                <div class="flex items-center justify-between">
+                    <dt class="text-gray-600"><%= t('shortcuts.back') %></dt>
+                    <dd><kbd class="px-2 py-0.5 bg-gray-100 border border-gray-300 rounded font-mono text-xs">Esc</kbd></dd>
+                </div>
+                <div class="flex items-center justify-between">
+                    <dt class="text-gray-600"><%= t('shortcuts.help') %></dt>
+                    <dd><kbd class="px-2 py-0.5 bg-gray-100 border border-gray-300 rounded font-mono text-xs">?</kbd></dd>
+                </div>
+            </dl>
+        </div>
     </div>
 </body>
 
