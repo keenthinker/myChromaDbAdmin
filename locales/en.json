@@ -115,6 +115,7 @@
     "title": "Keyboard shortcuts",
     "search": "Focus search (in a collection)",
     "newItem": "New collection / document",
+    "editCollection": "Edit collection (in a collection)",
     "back": "Back / close",
     "help": "Show this help"
   }

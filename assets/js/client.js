@@ -45,7 +45,7 @@ function app() {
             }
         },
 
-        // Keyboard shortcuts: / search, n new, Esc back, ? help.
+        // Keyboard shortcuts: / search, n new, e edit collection, Esc back, ? help.
         // Context-aware: actions depend on the current view, and typing
         // in a form field never triggers a shortcut.
         handleShortcut(event) {
@@ -71,6 +71,11 @@ function app() {
                 case 'n':
                     if (this.view === 'dashboard') this.editCollection(undefined);
                     else if (this.view === 'collection') this.editDocument(null);
+                    break;
+                case 'e':
+                    if (this.view === 'collection' && this.currentCollection) {
+                        this.editCollection(this.currentCollection);
+                    }
                     break;
                 case '?':
                     this.showShortcuts = true;
