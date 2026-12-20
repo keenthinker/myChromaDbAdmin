@@ -153,7 +153,7 @@ The following items outline planned improvements and features for upcoming relea
 - [x] Fix metadata key/value handling:
   - Allow newly added metadata keys to start empty
   - Metadata key/value pairs sorted alphabetically by key
-- [ ] Improve accessibility:
+- [x] Improve accessibility:
   - Correct tab order
   - Add useful keyboard shortcuts (`/` search, `n` new, `e` edit collection, `Esc` back, `?` help)
 - [x] Implement user management (1): login/authentication
