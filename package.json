@@ -46,5 +46,8 @@
     "onnxruntime-node@1.21.0": true,
     "protobufjs@7.6.6": true,
     "sharp@0.34.5": true
+  },
+  "overrides": {
+    "tar": "^8.1.10"
   }
 }
