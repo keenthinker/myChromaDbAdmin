@@ -37,6 +37,7 @@ The name **myChromaDbAdmin** is directly inspired by [phpMyAdmin](https://www.ph
 - Integrated user authentication and session management to ensure secure remote access and protected instance hosting.
 - Search within a collection (similarity/semantic and exact search).
 - English/German UI with a language switcher (more languages planned).
+- Keyboard shortcuts for fast navigation (`/` search, `n` new, `e` edit collection, `Esc` back, `?` help).
 
 ## Tech Stack
 
