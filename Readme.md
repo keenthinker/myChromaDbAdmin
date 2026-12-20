@@ -23,6 +23,8 @@ The name **myChromaDbAdmin** is directly inspired by [phpMyAdmin](https://www.ph
 - View and manage (create, delete, rename) collections and collections metadata in your Chroma database.
 - Browse and manage (add, edit, clone, delete) documents content and metadata within collections.
 - Integrated user authentication and session management to ensure secure remote access and protected instance hosting.
+- Search within a collection (similarity/semantic and exact search).
+- English/German UI with a language switcher (Polyglot.js).
 
 ## Tech Stack
 
