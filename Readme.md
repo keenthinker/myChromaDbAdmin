@@ -2,7 +2,7 @@
 
 **Simple user-friendly Chroma database administration WebUI.**
 
-![Image](./documentation/myChromaDbAdmin-11.png)
+![myChromaDbAdmin demo](./documentation/mychromadbadmin-demo.gif)
 
 ## Disclaimer
 This is an independent personal project not affiliated with or sponsored by [Chroma (Replit)](https://www.trychroma.com/).
