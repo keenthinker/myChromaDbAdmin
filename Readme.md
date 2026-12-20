@@ -36,7 +36,7 @@ The name **myChromaDbAdmin** is directly inspired by [phpMyAdmin](https://www.ph
 - Browse and manage (add, edit, clone, delete) documents content and metadata within collections.
 - Integrated user authentication and session management to ensure secure remote access and protected instance hosting.
 - Search within a collection (similarity/semantic and exact search).
-- English/German UI with a language switcher (Polyglot.js).
+- English/German UI with a language switcher (more languages planned).
 
 ## Tech Stack
 
