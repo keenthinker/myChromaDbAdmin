@@ -146,7 +146,7 @@ You can find a detailed description and numerous screenshots in the [Documentati
 
 The following items outline planned improvements and features for upcoming releases:
 
-- [x] Integrate TailwindCSS properly into the project (MVP is using the CDN)
+- [x] Integrate TailwindCSS properly into the project (Tailwind CSS v4 via @tailwindcss/cli, no PostCSS)
 - [ ] Make the database server address and port configurable
 - [ ] Support multiple databases and tenants (not limited to defaults)
 - [x] Improve collection ordering in the sidebar (sort alphabetically)
